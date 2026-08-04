@@ -42,9 +42,10 @@ def atualizar_saldo():
 janela = tk.Tk()
 janela.title("Simulador de Rendas")
 janela.geometry("380x300")
+janela.configure(bg="#4F0187")
 
 lbl_saldo = tk.Label(
-    janela, text="Saldo Atual: R$ 0.00", font=("Arial", 14, "bold"), fg="#008052"
+    janela, text="Saldo Atual: R$ 0.00", font=("Arial", 14, "bold"), fg="#F17979"
 )
 lbl_saldo.pack(pady=20)
 
