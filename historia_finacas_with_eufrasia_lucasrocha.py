@@ -13,11 +13,15 @@ def mostrar_fato(detalhe):
 
 janela = tk.Tk()
 janela.title("História Financeira: Eufrásia Teixeira Leite")
+janela.geometry("500x580") 
+janela.configure(bg="#3a036a")
 
 lbl_titulo = tk.Label(
     janela,
     text="Eufrásia Teixeira Leite",
     font=("Times New Roman", 26, "bold"),
+    bg="#3a036a",
+    fg="#18ff20",
 )
 lbl_titulo.pack(pady=7)
 
@@ -26,6 +30,8 @@ lbl_subtitulo = tk.Label(
     janela,
     text="A primeira investidora global do Brasil",
     font=("Arial", 15, "italic"),
+    bg="#aeff00",
+    fg="#3a036a"
 )
 lbl_subtitulo.pack(pady=2)
 
@@ -67,6 +73,7 @@ except Exception as erro:
         text="[Foto de Eufrásia Teixeira Leite - Indisponível sem internet]",
         font=("Arial", 9, "italic"),
         fg="gray",
+        bg="#b700ff",
     )
     lbl_erro.pack(pady=10)
 
@@ -87,6 +94,7 @@ for data, detalhe in eventos.items():
         janela,
         text=data,
         font=("Arial", 11),
+        bg="#13a1f9",
         fg="white",
         relief="flat",
         command=lambda d=detalhe: mostrar_fato(d),

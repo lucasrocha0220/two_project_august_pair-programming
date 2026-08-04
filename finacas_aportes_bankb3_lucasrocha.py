@@ -57,10 +57,11 @@ ent_valor.pack(pady=5)
 btn_frame = tk.Frame(janela)
 btn_frame.pack(pady=15)
 
+
 btn_depositar = tk.Button(
     btn_frame,
     text="Depositar (+)",
-    bg="#008052",
+    bg="#808000",
     fg="white",
     width=12,
     command=depositar,
@@ -68,6 +69,7 @@ btn_depositar = tk.Button(
 btn_depositar.grid(row=0, column=0, padx=5)
 
 btn_sacar = tk.Button(
+    btn_frame, text="Sacar (-)", bg="#c402ff", fg="white", width=12, command=sacar
 )
 btn_sacar.grid(row=0, column=1, padx=5)
 
