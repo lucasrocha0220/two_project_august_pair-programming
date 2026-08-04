@@ -68,7 +68,6 @@ btn_depositar = tk.Button(
 btn_depositar.grid(row=0, column=0, padx=5)
 
 btn_sacar = tk.Button(
-    btn_frame, text="Sacar (-)", bg="#c8102e", fg="white", width=12, command=sacar
 )
 btn_sacar.grid(row=0, column=1, padx=5)
 

@@ -11,9 +11,6 @@ import tkinter as tk
 from tkinter import messagebox, ttk
 
 # 1. Constantes e Variáveis Globais
-COR_AZUL = "#001E62"
-COR_AMARELO = "#F2A900"
-COR_FUNDO = "#F5F5F5"
 
 saldo = 1000.00
 cripto_btc = 0.0
@@ -86,7 +83,6 @@ def comprar_btc():
 janela = tk.Tk()
 janela.title("Simulador Financeiro - Padrão B3")
 janela.geometry("600x450")
-janela.configure(bg=COR_FUNDO)
 
 style = ttk.Style()
 style.theme_use("default")
@@ -107,8 +103,6 @@ lbl_titulo = tk.Label(
     header,
     text="B3 - SIMULADOR EDUCACIONAL",
     font=("Arial", 14, "bold"),
-    fg="white",
-    bg=COR_AZUL,
 )
 lbl_titulo.pack(pady=10)
 
@@ -141,12 +135,10 @@ btn_frame = tk.Frame(aba_conta)
 btn_frame.pack(pady=10)
 
 btn_entrada = tk.Button(
-    btn_frame, text="Entrada (+)", bg="#008052", fg="white", command=creditar
 )
 btn_entrada.grid(row=0, column=0, padx=5)
 
 btn_saida = tk.Button(
-    btn_frame, text="Saída (-)", bg="#c8102e", fg="white", command=debitar
 )
 btn_saida.grid(row=0, column=1, padx=5)
 
@@ -167,14 +159,12 @@ lbl_btc = tk.Label(
     aba_cripto,
     text=f"Seu Saldo BTC: {cripto_btc:.6f}",
     font=("Arial", 10, "bold"),
-    fg="#001E62",
 )
 lbl_btc.pack(pady=10)
 
 btn_comprar_btc = tk.Button(
     aba_cripto,
     text="Comprar R$ 100,00 em BTC",
-    bg=COR_AMARELO,
     command=comprar_btc,
 )
 btn_comprar_btc.pack(pady=10)
