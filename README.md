@@ -27,24 +27,6 @@ Armazena a estrutura de produtos organizados por categorias. Se o arquivo não e
 
 **Estrutura do JSON:**
 
-```json
-{
-  "cardapio": [
-    {
-      "categoria": "NOME_DA_CATEGORIA",
-      "itens": [
-        {
-          "id": 101,
-          "nome": "Nome do Item",
-          "preco": 0.00,
-          "descricao": "Descrição detalhada do item."
-        }
-      ]
-    }
-  ]
-}
-
-```
 
 ### 2. `pedidos.json`
 
@@ -52,27 +34,7 @@ Registra o histórico de todos os pedidos finalizados na aplicação em formato 
 
 **Estrutura de cada Pedido Gravado:**
 
-```json
-{
-  "id_pedido": 1700000000,
-  "data_hora": "YYYY-MM-DD HH:MM:SS",
-  "cliente": {
-    "nome": "Nome do Cliente",
-    "usuario": "usuario123",
-    "forma_pagamento": "PIX"
-  },
-  "itens": [
-    {
-      "item": "Nome do Item",
-      "quantidade": 1,
-      "preco_unitario": 0.00,
-      "subtotal": 0.00
-    }
-  ],
-  "total": 0.00
-}
 
-```
 
 ---
 
@@ -178,7 +140,4 @@ Gerencia o ciclo de vida da interface gráfica e a lógica da aplicação.
 2. Salve o código em um arquivo denominado `main.py` (ou outro nome de sua preferência).
 3. Execute o comando no terminal:
 
-```bash
-python main.py
 
-```
