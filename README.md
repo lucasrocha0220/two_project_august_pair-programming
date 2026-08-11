@@ -66,19 +66,6 @@ Registra o histórico de todos os pedidos finalizados na aplicação em formato 
 
 Gerencia o ciclo de vida da interface gráfica e a lógica da aplicação.
 
-### Atributos Principais
-
-| Atributo | Tipo | Descrição |
-| --- | --- | --- |
-| `root` | `tk.Tk` | Janela principal da aplicação Tkinter. |
-| `modo_escuro` | `bool` | Flag que controla se o tema atual é escuro (`True`) ou claro (`False`). |
-| `cores` | `dict` | Dicionário contendo a paleta de cores correspondente ao tema ativo (`TEMA_ESCURO` ou `TEMA_CLARO`). |
-| `menu_data` | `list` | Estrutura de dados contendo as categorias e itens do cardápio carregados. |
-| `dados_cliente` | `dict` | Guarda temporariamente as informações digitadas na tela de login. |
-| `pedidos` | `dict` | Mapeia o nome do item para uma tupla `(spinbox_widget, preco)`. |
-| `tela_atual` | `str` | Identificador da tela ativa (`"cadastro"` ou `"cardapio"`). |
-
----
 
 ### Métodos e Funcionalidades
 
