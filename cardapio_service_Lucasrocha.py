@@ -4,7 +4,6 @@ import json
 import os
 from datetime import datetime
 
-# --- CONFIGURAÇÕES DE ARQUIVOS JSON ---
 ARQUIVO_CARDAPIO = "cardapio.json"
 ARQUIVO_PEDIDOS = "pedidos.json"
 
@@ -37,9 +36,8 @@ FONTE_DESC = ("Segoe UI", 9)
 FONTE_TOTAL = ("Segoe UI", 16, "bold")
 FONTE_BOTAO = ("Segoe UI", 11, "bold")
 
-QUANTIDADE_COLUNAS = 2  # Itens lado a lado
+QUANTIDADE_COLUNAS = 4
 
-# --- DADOS PADRÃO DO CARDÁPIO ---
 CARDAPIO_PADRAO = {
   "cardapio": [
     {
@@ -124,7 +122,7 @@ class SistemaGourmetApp:
         self.pedidos = {}
         self.tela_atual = "cadastro"
 
-        # Container Principal
+       
         self.container = tk.Frame(self.root)
         self.container.pack(fill="both", expand=True)
 
@@ -160,9 +158,7 @@ class SistemaGourmetApp:
         )
         btn_tema.pack(side="right", padx=15)
 
-    # ==========================================
-    # TELA 1: CADASTRO / LOGIN DO CLIENTE
-    # ==========================================
+   
     def mostrar_tela_cadastro(self):
         self.tela_atual = "cadastro"
         self.root.configure(bg=self.cores["fundo"])
@@ -172,12 +168,12 @@ class SistemaGourmetApp:
 
         self.container.configure(bg=self.cores["fundo"])
 
-        # Barra Superior (Botão do Tema)
+       
         top_bar = tk.Frame(self.container, bg=self.cores["fundo"])
         top_bar.pack(fill="x", pady=10)
         self.criar_botao_tema(top_bar)
 
-        # Card de Cadastro
+       
         frame_centro = tk.Frame(
             self.container, 
             bg=self.cores["card"], 
@@ -189,7 +185,7 @@ class SistemaGourmetApp:
         tk.Label(frame_centro, text="🔥 AURA SERVICE 🔥", font=FONTE_TITULO, bg=self.cores["card"], fg=self.cores["acento"]).pack(pady=(0, 5))
         tk.Label(frame_centro, text="Informe suas credenciais para acessar o cardápio", font=("Segoe UI", 10), bg=self.cores["card"], fg=self.cores["texto"]).pack(pady=(0, 15))
 
-        # Nome Completo
+      
         tk.Label(frame_centro, text="Nome Completo:", font=("Segoe UI", 10, "bold"), bg=self.cores["card"], fg=self.cores["texto"]).pack(anchor="w")
         self.ent_nome = tk.Entry(
             frame_centro, font=("Segoe UI", 11), width=30, 
@@ -198,7 +194,6 @@ class SistemaGourmetApp:
         self.ent_nome.insert(0, self.dados_cliente.get("nome", ""))
         self.ent_nome.pack(pady=(2, 10))
 
-        # Nome de Usuário
         tk.Label(frame_centro, text="Nome de Usuário:", font=("Segoe UI", 10, "bold"), bg=self.cores["card"], fg=self.cores["texto"]).pack(anchor="w")
         self.ent_usuario = tk.Entry(
             frame_centro, font=("Segoe UI", 11), width=30, 
@@ -207,7 +202,6 @@ class SistemaGourmetApp:
         self.ent_usuario.insert(0, self.dados_cliente.get("usuario", ""))
         self.ent_usuario.pack(pady=(2, 10))
 
-        # Senha (Oculta)
         tk.Label(frame_centro, text="Senha:", font=("Segoe UI", 10, "bold"), bg=self.cores["card"], fg=self.cores["texto"]).pack(anchor="w")
         self.ent_senha = tk.Entry(
             frame_centro, font=("Segoe UI", 11), width=30, show="*",
@@ -216,7 +210,7 @@ class SistemaGourmetApp:
         self.ent_senha.insert(0, self.dados_cliente.get("senha", ""))
         self.ent_senha.pack(pady=(2, 10))
 
-        # Forma de Pagamento
+        
         tk.Label(frame_centro, text="Forma de Pagamento:", font=("Segoe UI", 10, "bold"), bg=self.cores["card"], fg=self.cores["texto"]).pack(anchor="w")
         self.combo_pagamento = ttk.Combobox(
             frame_centro, values=["PIX", "Cartão de Crédito", "Cartão de Débito", "Dinheiro"], 
@@ -231,7 +225,6 @@ class SistemaGourmetApp:
             
         self.combo_pagamento.pack(pady=(2, 20))
 
-        # Botão Entrar
         btn_entrar = tk.Button(
             frame_centro, 
             text="ENTRAR NO CARDÁPIO ➔", 
@@ -265,9 +258,7 @@ class SistemaGourmetApp:
 
         self.mostrar_tela_cardapio()
 
-    # ==========================================
-    # TELA 2: CARDÁPIO INTERATIVO
-    # ==========================================
+  
     def mostrar_tela_cardapio(self):
         self.tela_atual = "cardapio"
         self.root.configure(bg=self.cores["fundo"])
@@ -277,7 +268,7 @@ class SistemaGourmetApp:
 
         self.container.configure(bg=self.cores["fundo"])
 
-        # Header
+      
         header = tk.Frame(self.container, bg=self.cores["acento"], height=80)
         header.pack(fill="x")
 
@@ -290,7 +281,7 @@ class SistemaGourmetApp:
         lbl_info_cliente = f"👤 {self.dados_cliente['nome']} (@{self.dados_cliente['usuario']})  |  💳 {self.dados_cliente['pagamento']}"
         tk.Label(header, text=lbl_info_cliente, font=("Segoe UI", 10, "bold"), bg=self.cores["acento"], fg="#FFFFFF").pack(anchor="w", padx=20, pady=(0, 10))
 
-        # Estilo das Abas
+     
         style = ttk.Style()
         style.theme_use("clam")
         style.configure("TNotebook", background=self.cores["fundo"], borderwidth=0)
@@ -304,7 +295,6 @@ class SistemaGourmetApp:
 
         self.construir_abas()
 
-        # Rodapé
         footer = tk.Frame(self.container, bg=self.cores["card"], height=90)
         footer.pack(fill="x", side="bottom")
 
@@ -462,7 +452,7 @@ class SistemaGourmetApp:
 
         messagebox.showinfo("Sucesso!", f"{resumo_texto}\n\n✅ Pedido finalizado e gravado em 'pedidos.json'!")
         
-        # Limpa os campos e volta para a tela inicial
+       
         self.dados_cliente = {"nome": "", "usuario": "", "senha": "", "pagamento": "PIX"}
         self.mostrar_tela_cadastro()
 
