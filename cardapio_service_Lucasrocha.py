@@ -113,7 +113,7 @@ class SistemaGourmetApp:
         self.root.title("Gourmet Service")
         self.root.state('zoomed')
 
-        # Estado do Tema
+       
         self.modo_escuro = True
         self.cores = TEMA_ESCURO
 
